@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Employee Management System</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="formTitle">Add Employee</h2>
+      <form id="empForm">
+        <div class="grid">
+          <label>Name *
+            <input type="text" name="name" required maxlength="100">
+          </label>
+          <label>Email *
+            <input type="email" name="email" required maxlength="100">
+          </label>
+          <label>Phone
+            <input type="text" name="phone" pattern="[0-9+\- ]{7,15}" title="7 to 15 digits">
+          </label>
+          <label>Department *
+            <input type="text" name="department" required maxlength="50">
+          </label>
+          <label>Designation
+            <input type="text" name="designation" maxlength="50">
+          </label>
+          <label>Salary
+            <input type="number" name="salary" min="0" step="0.01">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn" id="saveBtn">Save Employee</button>
+          <button type="button" class="btn secondary" id="cancelBtn" hidden>Cancel</button>
+        </div>
+        <p id="msg" class="msg"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>All Employees</h2>
+        <input type="search" id="search" placeholder="Search by name or department...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th><th>Phone</th>
+              <th>Department</th><th>Designation</th><th>Salary</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
